@@ -97,7 +97,8 @@ line needed to be attached to.
   every sheet unless you ask for the other thing, and then a sheet keeps the size you set on
   it. A size follows a sheet that is renamed here; a sheet renamed by another app comes back
   at the setting.
-- **Dark mode**, from Settings; with Home on the phone it follows Home's switch.
+- **Dark mode**, from Settings; with Home on the phone it follows Home's switch. On KompaktOS the phone's own
+  dark mode and text size are used, and the app shows no setting for either.
 
 ## What it does not do
 

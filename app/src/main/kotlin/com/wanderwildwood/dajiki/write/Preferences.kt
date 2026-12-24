@@ -3,6 +3,7 @@ package com.wanderwildwood.dajiki.write
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.net.Uri
+import com.wanderwildwood.dajiki.ui.DarkMode
 
 /**
  * Which way up the screen is held.
@@ -65,6 +66,9 @@ class Preferences(context: Context) {
 
     private val store = context.getSharedPreferences("dajiki", Context.MODE_PRIVATE)
 
+    /** KompaktOS sets the text size for the whole phone; the sizes kept here wait for a phone that does not. */
+    private val phoneSize = DarkMode.phoneDecides(context)
+
     /**
      * The folder, as the document provider named it.
      *
@@ -81,7 +85,7 @@ class Preferences(context: Context) {
         set(value) = store.edit().putString(TURN, value.name).apply()
 
     var size: Size
-        get() = runCatching { Size.valueOf(store.getString(SIZE, null) ?: "") }
+        get() = if (phoneSize) Size.MEDIUM else runCatching { Size.valueOf(store.getString(SIZE, null) ?: "") }
             .getOrDefault(Size.MEDIUM)
         set(value) = store.edit().putString(SIZE, value.name).apply()
 
@@ -93,7 +97,7 @@ class Preferences(context: Context) {
      * long draft read at arm's length and a page of notes squinted at close to.
      */
     var sizePerSheet: Boolean
-        get() = store.getBoolean(SIZE_PER_SHEET, false)
+        get() = !phoneSize && store.getBoolean(SIZE_PER_SHEET, false)
         set(value) = store.edit().putBoolean(SIZE_PER_SHEET, value).apply()
 
     /** What a new sheet is saved as. Plain text unless the reader has asked for markdown. */

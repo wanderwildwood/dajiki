@@ -40,6 +40,7 @@ import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -301,7 +302,7 @@ private fun Foot(
         // the same three steps and is where a reader who has not found this one will look,
         // but the size of a page is a question you can only answer while looking at the page.
         // The word rather than a glyph: a row here says what it is, the same as any other.
-        TextMMD(
+        if (!DarkMode.phoneDecides(LocalContext.current)) TextMMD(
             text = when (size) {
                 Size.SMALL -> stringResource(R.string.text_size_small)
                 Size.MEDIUM -> stringResource(R.string.text_size_medium)

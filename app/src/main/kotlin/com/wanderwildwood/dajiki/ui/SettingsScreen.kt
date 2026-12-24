@@ -173,7 +173,7 @@ fun SettingsScreen(
                     onClick = onWordCount,
                 )
             }
-            item {
+            if (!DarkMode.phoneDecides(context)) item {
                 Setting(
                     title = stringResource(R.string.settings_text_size),
                     value = when (state.size) {
@@ -184,7 +184,7 @@ fun SettingsScreen(
                     onClick = { onSize(next(state.size)) },
                 )
             }
-            item {
+            if (DarkMode.ownSwitch(context)) item {
                 Toggle(
                     title = stringResource(R.string.settings_dark),
                     note = null,
@@ -204,7 +204,7 @@ fun SettingsScreen(
                     onClick = { onFormat(next(state.format)) },
                 )
             }
-            item {
+            if (!DarkMode.phoneDecides(context)) item {
                 Toggle(
                     title = stringResource(R.string.settings_size_per_sheet),
                     // The other setting whose cost a label cannot carry. What it does is
