@@ -96,7 +96,7 @@ fun FilesScreen(state: PageState, looking: Looking, act: FolderActions) {
                 cog()
                 Spacer(Modifier.width(8.dp))
             }
-            HorizontalDividerMMD(thickness = 1.dp)
+            HorizontalDividerMMD()
         }
     }
     // Held across, By day needs the full height for six weeks of days at least 48 dp tall, so
