@@ -1,5 +1,7 @@
 # Privacy
 
+Last updated 29 December 2026.
+
 Typewriter asks for nothing and sends nothing, because it has no way to send anything
 anywhere.
 
@@ -81,6 +83,16 @@ Similar laws elsewhere, such as the CCPA in California, give you the right to kn
 
 Since Typewriter keeps what it stores only on your phone, you can exercise most of these rights yourself: delete a sheet in the app's Sheets list or its file in your folder, clear the app's data in Android's settings, or uninstall the app, which deletes what the app keeps (your sheets stay in their folder; see below). For anything you cannot do yourself, write to the address above.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## Legal basis (EU / EEA and UK)
+
+The app gives the developer no personal data, so the developer needs no legal basis for it under the GDPR. What the app does on this phone, it does for you and for your own use.
+
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there.
+<!-- /shared-about legal section -->
 
 Your sheets are a different matter from the app's own data: they are plain files in the folder
 you chose, so clearing the app's data or uninstalling it leaves them where they are. To delete
