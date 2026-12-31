@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Typewriter</string>
+
+    <!-- ============================================================ -->
+    <!-- Files screen: the folder and the sheets in it -->
+
+    <!-- Top bar: icon description read aloud by a screen reader -->
+    <string name="files_cd_settings">Einstellungen</string>
+    <!-- Shown before any folder has been chosen -->
+    <string name="files_no_folder_title">Wähle einen Ordner zum Schreiben.</string>
+    <string name="files_no_folder_body">Deine Texte bleiben dort als gewöhnliche Textdateien, die jede andere App auf dem Telefon öffnen kann. In dieser hier wird nichts gespeichert.</string>
+    <!-- Button that opens the system folder picker -->
+    <string name="files_choose_folder">Ordner wählen</string>
+    <!-- The three tabs of the folder screen: the list of files, a month calendar of them, a search through them -->
+    <string name="files_tab_sheets">Blätter</string>
+    <string name="files_tab_days">Nach Tagen</string>
+    <string name="files_tab_search">Suchen</string>
+    <!-- The first row of the list: opens the file named for today's date, making it if need be. Under it, today's date -->
+    <string name="files_today">Die Seite von heute</string>
+    <!-- The row at the top of the list that starts a new, empty text file ("sheet" = a sheet of paper) -->
+    <string name="files_new_sheet">Neues Blatt</string>
+    <!-- Shown in place of the list while the folder is still being read -->
+    <string name="files_reading">Ordner wird gelesen…</string>
+    <string name="files_empty">Noch nichts in diesem Ordner.</string>
+    <string name="files_read_failed">Dieser Ordner konnte nicht gelesen werden.</string>
+    <!-- A sheet's delete button has been pressed once; pressing it again deletes. Also the screen-reader description of the button in that state -->
+    <string name="files_delete_armed">Dieses Blatt löschen — erneut tippen</string>
+    <!-- Screen-reader description of the delete button -->
+    <string name="files_cd_delete">Dieses Blatt löschen</string>
+    <!-- Under a sheet's name, when the storage keeps no modification time for it -->
+    <string name="files_not_dated">Ohne Datum</string>
+    <!-- Under a sheet's name, when it was written to less than a minute ago -->
+    <string name="files_just_now">Gerade eben</string>
+
+    <!-- ============================================================ -->
+    <!-- By day: a month calendar of the folder -->
+
+    <!-- Screen-reader descriptions of the ‹ and › buttons that step the calendar a month -->
+    <string name="days_cd_earlier">Monat davor</string>
+    <string name="days_cd_later">Monat danach</string>
+    <!-- Screen reader, after a day's date when something was written that day -->
+    <string name="days_cd_written">geschrieben</string>
+    <!-- Under today's date when today has no page yet -->
+    <string name="days_start_today">Die Seite von heute beginnen</string>
+    <string name="days_nothing">An diesem Tag nichts geschrieben.</string>
+    <!-- Under a file name: %1$s is a short date, %2$s a time -->
+    <string name="days_last_written">Zuletzt geschrieben am %1$s, %2$s</string>
+
+    <!-- ============================================================ -->
+    <!-- Search: every file in the folder -->
+
+    <string name="search_hint">Alle Blätter durchsuchen</string>
+    <string name="search_empty">Jedes Blatt im Ordner wird durchsucht, unabhängig von Groß- und Kleinschreibung.</string>
+    <string name="search_searching">Suche läuft…</string>
+    <!-- %1$s is what was searched for -->
+    <string name="search_none">Kein Blatt enthält „%1$s“.</string>
+    <!-- When there are more matching lines than are shown; %1$d is how many are shown -->
+    <string name="search_more">Die ersten %1$d Zeilen</string>
+    <plurals name="search_lines">
+        <item quantity="one">%d Zeile</item>
+        <item quantity="other">%d Zeilen</item>
+    </plurals>
+
+    <!-- ============================================================ -->
+    <!-- The page: the line at the foot of the writing surface -->
+
+    <!-- The way back to the list of files (noun, plural) -->
+    <string name="page_files">Blätter</string>
+    <!-- Hides everything but the words; Back comes out of it -->
+    <string name="page_full_screen">Vollbild</string>
+    <!-- The word count at the foot of the page -->
+    <plurals name="page_word_count">
+        <item quantity="one">%d Wort</item>
+        <item quantity="other">%d Wörter</item>
+    </plurals>
+    <!-- After the word count, while there are changes not yet written to the file. Starts with a middle dot separator -->
+    <string name="page_not_saved">· noch nicht gespeichert</string>
+
+    <!-- Text sizes: in Settings and at the foot of the page -->
+    <string name="text_size_small">Klein</string>
+    <string name="text_size_medium">Mittel</string>
+    <string name="text_size_large">Groß</string>
+
+    <!-- Rename dialog -->
+    <string name="rename_title">Dieses Blatt benennen</string>
+    <string name="rename_cancel">Abbrechen</string>
+    <!-- Button (verb) -->
+    <string name="rename_confirm">Umbenennen</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <!-- Top bar: icon descriptions read aloud by a screen reader -->
+    <string name="settings_cd_close">Schließen</string>
+    <string name="settings_cd_about">Über</string>
+    <string name="settings_folder">Ordner</string>
+    <!-- The folder setting's value when none has been chosen -->
+    <string name="settings_folder_none">Keiner gewählt</string>
+    <!-- Which way the screen is held -->
+    <string name="settings_turn">Ausrichtung</string>
+    <!-- Landscape -->
+    <string name="settings_turn_across">Querformat</string>
+    <!-- Landscape, upside down -->
+    <string name="settings_turn_around">Querformat, umgedreht</string>
+    <!-- Portrait -->
+    <string name="settings_turn_upright">Hochformat</string>
+    <!-- Follows the phone's rotation, read from its motion sensor -->
+    <string name="settings_turn_device">Dreht sich mit dem Telefon</string>
+    <!-- On: the app opens on the file for today's date instead of the file last left open -->
+    <string name="settings_open_to_today">Mit der Seite von heute öffnen</string>
+    <!-- On: today's pages are made in a folder called Diary inside the chosen folder. "Diary" is the folder's name on disk and stays in English -->
+    <string name="settings_diary_folder">Das Tagebuch in einem eigenen Ordner führen</string>
+    <string name="settings_diary_folder_note">Die Seiten von heute kommen in einen Ordner namens Diary in diesem Ordner, und Blätter listet den Rest. Nach Tagen und Suchen zeigen beides.</string>
+    <!-- Asks for the phone's own screen lock (PIN, pattern or password) -->
+    <string name="settings_lock">Sperre</string>
+    <string name="settings_lock_off">Aus</string>
+    <string name="settings_lock_diary">Das Tagebuch</string>
+    <string name="settings_lock_app">Die ganze App</string>
+    <string name="settings_lock_note_diary">Fragt nach der Sperre deines Telefons, bevor das Tagebuch öffnet. Die Seiten sind weiterhin gewöhnliche Dateien in deinem Ordner.</string>
+    <string name="settings_lock_note_app">Fragt nach der Sperre deines Telefons, bevor die App öffnet. Die Blätter sind weiterhin gewöhnliche Dateien in deinem Ordner.</string>
+    <string name="settings_lock_note_no_screen_lock">Braucht eine Bildschirmsperre auf dem Telefon. Richte zuerst eine in den Einstellungen des Telefons ein.</string>
+    <!-- Titles of Android's own confirm-your-PIN screen -->
+    <string name="lock_title_diary">Tagebuch entsperren</string>
+    <string name="lock_title_app">Typewriter entsperren</string>
+    <string name="lock_screen_diary">Das Tagebuch ist gesperrt.</string>
+    <string name="lock_screen_app">Typewriter ist gesperrt.</string>
+    <string name="lock_screen_note">Es öffnet mit der Sperre deines Telefons.</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="lock_back">Zurück zu den Blättern</string>
+    <string name="settings_word_count">Wörter zählen</string>
+    <string name="settings_word_count_note">Gezählt werden Folgen zwischen Leerzeichen, daher ist es für Sprachen falsch, die keine verwenden.</string>
+    <string name="settings_text_size">Textgröße</string>
+    <!-- What a new sheet is saved as; the two values name the file extension -->
+    <string name="settings_format">Neue Blätter speichern als</string>
+    <string name="settings_format_plain">Reiner Text (.txt)</string>
+    <string name="settings_format_markdown">Markdown (.md)</string>
+    <string name="settings_size_per_sheet">Jedes Blatt mit eigener Größe</string>
+    <string name="settings_size_per_sheet_note">Die auf einer Seite eingestellte Größe bleibt bei diesem Blatt. Aus: Eine Größe gilt für alle.</string>
+    <!-- Opens Android's Physical keyboard settings, where a Bluetooth keyboard's layout is chosen -->
+    <string name="settings_keyboard_layout">Tastaturbelegung</string>
+    <string name="settings_keyboard_layout_note">Wähle sie in den Tastatureinstellungen des Telefons, während die Tastatur verbunden ist.</string>
+    <!-- Shown instead when this phone has no such settings page -->
+
+    <!-- ============================================================ -->
+    <!-- About dialog. Keep the names of the app, projects and licences as they are -->
+
+    <!-- %1$s is the version number -->
+    <string name="about_title">Typewriter %1$s</string>
+    <string name="about_body">Ein Texteditor zum Schreiben mit einer an das Telefon angeschlossenen Tastatur, im Querformat, sofern du es nicht in den Einstellungen drehst. Er führt auch ein Tagebuch: eine Seite für jeden Tag, einen Monat der Tage, an denen du geschrieben hast, und eine Suche durch jedes Blatt. Was du schreibst, sind gewöhnliche Textdateien in einem Ordner, den du wählst, und die jede andere App öffnen kann.</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy">Alles, was du schreibst, bleibt auf diesem Telefon. Die App hat keinen Internetzugriff, daher wird nichts irgendwohin gesendet und nichts über dich gesammelt. „Füttere die Lamas“ in Über öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du sie antippst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_privacy_more">Deine Blätter werden nur in dem Ordner gespeichert, den du wählst; wenn eine Synchronisierungs-App diesen Ordner beobachtet, ist das Kopieren woandershin ihre Sache. Deine Blätter bleiben in diesem Ordner, wenn diese App deinstalliert wird. Der Spendenlink öffnet in deinem Browser; diese App geht selbst nie online. Es gibt keine Werbung, keine Analyse und kein Tracking. Die App macht keine eigenen Sicherungen oder Exporte und bleibt aus den Sicherungen des Telefons heraus: Um eine Kopie deiner Texte zu behalten, kopiere den Ordner.</string>
+    <string name="about_terms_title">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, nur Version 3. Sie kommt ohne Gewährleistung: Nutze sie auf eigenes Risiko. Eine Spende über „Füttere die Lamas“ ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <!-- The name of the app's licence -->
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="about_licence">GNU General Public License v3</string>
+    <string name="about_icons">Symbole von Material Symbols, Apache 2.0</string>
+    <!-- The donation link label, beside a drawing of a llama. A fixed phrase: a verb and an object, so the reader knows what pressing it does -->
+    <string name="about_feed_the_llamas">Füttere die Lamas</string>
+    <!-- Shown when no app on the phone can open the donation link; %1$s is its web address -->
+    <!-- Button that closes the About dialog -->
+    <string name="about_close">Schließen</string>
+
+    <!-- ============================================================ -->
+    <!-- Trouble: a dialog that stays until it is read -->
+
+    <!-- Button that closes the trouble dialog -->
+    <string name="trouble_lock_needs_screen_lock">Die Sperre nutzt die eigene Bildschirmsperre deines Telefons, und dieses Telefon hat keine. Richte eine in den Einstellungen des Telefons ein und schalte die Sperre dann hier ein.</string>
+    <string name="trouble_lock_gone">Die Sperre ist aus. Sie nutzt die Bildschirmsperre deines Telefons, und das Telefon hat keine mehr.</string>
+    <string name="trouble_close">Schließen</string>
+    <string name="trouble_not_remembered">Dieser Ordner hat geöffnet, aber das Telefon wollte ihn sich nicht merken. Nächstes Mal muss er erneut gewählt werden.</string>
+    <string name="trouble_folder_unreadable">Dieser Ordner konnte nicht gelesen werden. Wähle ihn in den Einstellungen erneut.</string>
+    <!-- %1$s is the file name -->
+    <string name="trouble_open_failed">%1$s konnte nicht geöffnet werden.</string>
+    <string name="trouble_new_failed">In diesem Ordner konnte kein neues Blatt begonnen werden.</string>
+    <string name="trouble_today_failed">Die Seite von heute konnte in diesem Ordner nicht geöffnet werden.</string>
+    <!-- %1$s is the file name -->
+    <string name="trouble_save_failed">%1$s konnte nicht gespeichert werden. Was du getippt hast, ist noch da.</string>
+    <!-- %1$s is the file that changed elsewhere, %2$s the new file that now holds what was typed here; the reader is still on that new sheet -->
+    <string name="trouble_moved_on_here">%1$s hat sich woanders geändert, während du geschrieben hast, daher wurde nichts darüber geschrieben. Was du getippt hast, steht in %2$s, dem Blatt, in dem du bist.</string>
+    <!-- As above, when the reader has already left the page -->
+    <string name="trouble_moved_on_away">%1$s hat sich woanders geändert, während du geschrieben hast, daher wurde nichts darüber geschrieben. Was du getippt hast, steht in %2$s.</string>
+    <!-- %1$s is the file that is no longer in the folder, %2$s the new file holding what was typed; the reader is still on that new sheet -->
+    <string name="trouble_gone_here">%1$s ist nicht mehr im Ordner, daher konnte nichts dorthin geschrieben werden. Was du getippt hast, steht in %2$s, dem Blatt, in dem du bist.</string>
+    <string name="trouble_gone_away">%1$s ist nicht mehr im Ordner, daher konnte nichts dorthin geschrieben werden. Was du getippt hast, steht in %2$s.</string>
+    <!-- %1$s is the file that was no longer in the folder and has been made again, under the same name, with what was typed -->
+    <string name="trouble_gone_remade_here">%1$s war nicht mehr im Ordner, daher wurde es mit dem, was du getippt hast, neu angelegt. Es ist das Blatt, in dem du bist.</string>
+    <string name="trouble_gone_remade_away">%1$s war nicht mehr im Ordner, daher wurde es mit dem, was du getippt hast, neu angelegt.</string>
+    <!-- %1$s is the file that could not be saved, twice, and may now be shorter than it was; %2$s the new file holding what was typed -->
+    <string name="trouble_cut_short">%1$s konnte nicht gespeichert werden und ist vielleicht abgeschnitten worden. Was du getippt hast, steht in %2$s.</string>
+    <!-- %1$s is the file name -->
+    <string name="trouble_moved_on_no_copy">%1$s hat sich woanders geändert, und auch eine zweite Kopie konnte nicht angelegt werden. Nichts wurde überschrieben. Was du getippt hast, ist noch auf dieser Seite — bring es in Sicherheit, bevor du sie verlässt.</string>
+    <!-- %1$s is the file name -->
+    <string name="trouble_rename_failed">%1$s konnte nicht umbenannt werden.</string>
+    <!-- %1$s is the file name -->
+    <string name="trouble_delete_failed">%1$s konnte nicht gelöscht werden.</string>
+    <!-- Licences page, reached from About -->
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Typewriter ist freie Software: GPL-3.0-only, Copyright wander wildwood. Was es verwendet, behält seine eigenen Lizenzen, unten aufgeführt.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreibe an %1$s</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood gemacht, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Daher ist wander wildwood der Verantwortliche für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, solange du es nicht selbst irgendwohin sendest, und nichts erreicht den Entwickler.</string>
+    <string name="privacy_contact_title">So erreichst du uns</string>
+    <string name="privacy_contact">Schreibe an email@wanderthe.dev, zu deinen Daten oder allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzbehörde beschweren. Da die App nur auf deinem Telefon speichert, kannst du das meiste selbst tun: lösche ein Blatt in der Blätter-Liste der App oder seine Datei in deinem Ordner, lösche die App-Daten in Androids Einstellungen oder deinstalliere die App.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt dem Entwickler keine personenbezogenen Daten, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und für deinen eigenen Gebrauch.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in Androids Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon ist, folgt die App seinem Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+</resources>
