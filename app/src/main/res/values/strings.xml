@@ -98,6 +98,12 @@
     <!-- Top bar: icon descriptions read aloud by a screen reader -->
     <string name="settings_cd_close">Close</string>
     <string name="settings_cd_about">About</string>
+    <string name="settings_cd_back">Back</string>
+    <string name="settings_page_diary">Diary and lock</string>
+    <string name="settings_page_diary_value">Lock: %1$s</string>
+    <string name="settings_page_writing">Writing</string>
+    <string name="settings_page_writing_value">Text size, word count, file type</string>
+    <string name="settings_page_writing_value_no_size">Word count, file type</string>
     <string name="settings_folder">Folder</string>
     <!-- The folder setting's value when none has been chosen -->
     <string name="settings_folder_none">None chosen</string>
@@ -143,7 +149,7 @@
     <string name="settings_size_per_sheet_note">The size set on a page stays with that sheet. Off, one size sets them all.</string>
     <!-- Opens Android's Physical keyboard settings, where a Bluetooth keyboard's layout is chosen -->
     <string name="settings_keyboard_layout">Keyboard layout</string>
-    <string name="settings_keyboard_layout_note">Choose it in the phone\'s own keyboard settings, with the keyboard connected.</string>
+    <string name="settings_keyboard_layout_note">Connect the keyboard first.</string>
     <!-- Shown instead when this phone has no such settings page -->
 
     <!-- ============================================================ -->
