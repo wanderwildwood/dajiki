@@ -1,6 +1,6 @@
 # Privacy
 
-Last updated 29 December 2026.
+Last updated 31 December 2026.
 
 Typewriter asks for nothing and sends nothing, because it has no way to send anything
 anywhere.
@@ -81,7 +81,7 @@ If you are in the EU, the EEA or the UK, the GDPR gives you the right to:
 
 Similar laws elsewhere, such as the CCPA in California, give you the right to know, delete and correct, and to opt out of the sale or sharing of your data. Nothing from Typewriter is sold or shared.
 
-Since Typewriter keeps what it stores only on your phone, you can exercise most of these rights yourself: delete a sheet in the app's Sheets list or its file in your folder, clear the app's data in Android's settings, or uninstall the app, which deletes what the app keeps (your sheets stay in their folder; see below). For anything you cannot do yourself, write to the address above.
+Since Typewriter keeps what it stores only on your phone, you can exercise most of these rights yourself: delete a sheet in the app or its file in your folder, clear the app's data in Android's settings, or uninstall the app, which deletes what the app keeps (your sheets stay in their folder; see below). For anything you cannot do yourself, write to the address above.
 <!-- /shared-about privacy section -->
 
 <!-- shared-about legal section -->

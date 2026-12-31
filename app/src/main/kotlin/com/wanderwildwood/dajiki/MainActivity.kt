@@ -136,6 +136,7 @@ private fun Typewriter(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val looking by viewModel.looking.collectAsStateWithLifecycle()
+    val previews by viewModel.previews.collectAsStateWithLifecycle()
     var settingsOpen by rememberSaveable { mutableStateOf(false) }
 
     /*
@@ -309,18 +310,21 @@ private fun Typewriter(
             onFullScreen = { fullScreenWanted = true },
             fullScreen = fullScreen,
             onRename = viewModel::renameOpen,
+            onDelete = viewModel::deleteOpen,
             onSize = viewModel::setSizeHere,
         )
 
         else -> FilesScreen(
             state = state,
             looking = looking,
+            previews = previews,
             act = FolderActions(
                 chooseFolder = { choose.launch(state.folder) },
                 open = viewModel::open,
                 newSheet = viewModel::newSheet,
                 today = viewModel::openToday,
                 delete = viewModel::deleteSheet,
+                preview = viewModel::readPreviews,
                 settings = { settingsOpen = true },
                 show = viewModel::show,
                 stepMonth = viewModel::stepMonth,

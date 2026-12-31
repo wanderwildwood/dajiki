@@ -1,5 +1,6 @@
 package com.wanderwildwood.dajiki.ui
 
+import android.content.res.Configuration
 import android.view.KeyCharacterMap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -40,6 +41,7 @@ import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -85,6 +87,7 @@ fun PageScreen(
     onToday: () -> Unit,
     onFiles: () -> Unit,
     onRename: (String) -> Unit,
+    onDelete: () -> Unit,
     onSize: (Size) -> Unit,
     fullScreen: Boolean,
     onFullScreen: () -> Unit,
@@ -192,6 +195,7 @@ fun PageScreen(
         RenameDialog(
             name = opened.sheet.name,
             onRename = onRename,
+            onDelete = onDelete,
             onDismiss = { renaming = false },
         )
     }
@@ -261,7 +265,8 @@ private fun printed(event: androidx.compose.ui.input.key.KeyEvent): Char? {
 
 /**
  * One line at the foot: the way back on the left, what the sheet is called and how long it is
- * on the right.
+ * on the right. Held upright there is not the width for the name in that line, so it has a
+ * line of its own above: it is the way to renaming and deleting, and must always be there.
  *
  * The word "Files" is there rather than a bare chevron because this is the only door out of
  * the page, and a door nobody finds is a door that is not there.
@@ -277,6 +282,8 @@ private fun Foot(
     onSize: () -> Unit,
     onFullScreen: () -> Unit,
 ) {
+    val upright = LocalConfiguration.current.orientation != Configuration.ORIENTATION_LANDSCAPE
+    if (upright) Box(Modifier.fillMaxWidth().padding(horizontal = 9.dp)) { FootName(name, onRename) }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth(),
@@ -328,30 +335,14 @@ private fun Foot(
                 .wrapContentHeight(Alignment.CenterVertically),
         )
 
-        // The name is the way in to renaming it. A sheet is named for the minute it was
-        // started, which is no name at all by the third one, and the place a reader looks
-        // for what a thing is called is the place it is written. It takes what room is left
-        // and gives way first, on one line, so held upright a long name ends in "…" rather
-        // than pushing the count off the edge or the foot onto two lines.
-        // Where even that is too long (held upright, a dated name and a word count), the
-        // extension goes first: "2026-11-08" says which page this is, ".txt" does not.
-        // Held upright at 480 px with Full screen in the row, the name can be left less room
-        // than a tappable line takes (48 dp). Drawn there anyway it spilled over the word count;
-        // below that it is left out, and the row still has every control.
-        var stemOnly by remember(name) { mutableStateOf(false) }
-        BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-            if (maxWidth >= FOOT_NAME_MIN) TextMMD(
-                text = if (stemOnly) name.substringBeforeLast('.', name) else name,
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                onTextLayout = { if (it.hasVisualOverflow && !stemOnly) stemOnly = true },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .clickable(onClick = onRename)
-                    .padding(start = 7.dp, end = 4.dp)
-                    .wrapContentHeight(Alignment.CenterVertically),
-            )
+        if (upright) {
+            Spacer(Modifier.weight(1f))
+        } else {
+            // It takes what room is left and gives way first. Where that is less than a
+            // tappable line takes (48 dp) it spilled over the word count, so it is left out.
+            BoxWithConstraints(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                if (maxWidth >= FOOT_NAME_MIN) FootName(name, onRename)
+            }
         }
         val wordCount = words?.let { pluralStringResource(R.plurals.page_word_count, it, it) }
         val notSaved = stringResource(R.string.page_not_saved)
@@ -370,6 +361,30 @@ private fun Foot(
             modifier = Modifier.padding(end = 16.dp, top = 10.dp, bottom = 10.dp),
         )
     }
+}
+
+/**
+ * The sheet's name, the way in to renaming or deleting it. A sheet is named for the minute it
+ * was started, which is no name at all by the third one, and the place a reader looks for what
+ * a thing is called is the place it is written. One line, ending in "…" rather than pushing
+ * anything off the edge; where even that is too long, the extension goes first:
+ * "2026-11-08" says which page this is, ".txt" does not.
+ */
+@Composable
+private fun FootName(name: String, onClick: () -> Unit) {
+    var stemOnly by remember(name) { mutableStateOf(false) }
+    TextMMD(
+        text = if (stemOnly) name.substringBeforeLast('.', name) else name,
+        style = MaterialTheme.typography.labelSmall,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        onTextLayout = { if (it.hasVisualOverflow && !stemOnly) stemOnly = true },
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clickable(onClickLabel = stringResource(R.string.page_cd_sheet), onClick = onClick)
+            .padding(start = 7.dp, end = 4.dp)
+            .wrapContentHeight(Alignment.CenterVertically),
+    )
 }
 
 private const val WORD_COUNT_PAUSE = 400L

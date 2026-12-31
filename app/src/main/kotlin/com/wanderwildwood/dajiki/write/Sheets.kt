@@ -336,6 +336,14 @@ class Folder(context: Context) {
         resolver.openInputStream(uri)?.use { decodeSheet(readAtMost(it, MAX_SHEET_BYTES + 1)) }
             ?: error("The folder would not open ${uri.lastPathSegment}.")
 
+    /** The first line of a sheet, reading only its start; see [firstLine]. */
+    fun firstLineOf(uri: Uri): String? =
+        resolver.openInputStream(uri)?.use {
+            val bytes = readAtMost(it, PREVIEW_BYTES + 1)
+            val cut = bytes.size > PREVIEW_BYTES
+            firstLine(if (cut) bytes.copyOf(PREVIEW_BYTES) else bytes, cut)
+        }
+
     /**
      * Put [text] in the sheet at [uri], and leave nothing of the old one behind it.
      *

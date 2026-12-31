@@ -1,8 +1,6 @@
 package com.wanderwildwood.dajiki.ui
 
-import androidx.compose.foundation.lazy.rememberLazyListState
-import android.text.format.DateUtils
-import androidx.compose.foundation.background
+import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,8 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,10 +33,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.platform.LocalConfiguration
 import com.wanderwildwood.dajiki.write.Looking
 import com.wanderwildwood.dajiki.write.PageState
-import com.wanderwildwood.dajiki.write.Reading
+import com.wanderwildwood.dajiki.write.Preview
 import com.wanderwildwood.dajiki.write.Sheet
 import com.wanderwildwood.dajiki.write.Showing
-import com.wanderwildwood.dajiki.write.sheetsTab
 import java.time.LocalDate
 
 /** What the folder screen can be asked to do, gathered so the screen and its three views share one list. */
@@ -50,6 +45,7 @@ class FolderActions(
     val newSheet: () -> Unit,
     val today: () -> Unit,
     val delete: (Sheet) -> Unit,
+    val preview: (List<Sheet>) -> Unit,
     val settings: () -> Unit,
     val show: (Showing) -> Unit,
     val stepMonth: (Long) -> Unit,
@@ -72,7 +68,7 @@ class FolderActions(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FilesScreen(state: PageState, looking: Looking, act: FolderActions) {
+fun FilesScreen(state: PageState, looking: Looking, previews: Map<Uri, Preview>, act: FolderActions) {
     val wide = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val labels = listOf(
         stringResource(R.string.files_tab_sheets),
@@ -89,11 +85,18 @@ fun FilesScreen(state: PageState, looking: Looking, act: FolderActions) {
         )
     }
     val cog: @Composable () -> Unit = { BarButton(Icons.Settings, stringResource(R.string.files_cd_settings), act.settings) }
+    // New sheet, on the Sheets tab, once there is a folder to put one in.
+    val add: @Composable () -> Unit = {
+        if (state.folder != null && looking.showing == Showing.SHEETS) {
+            BarButton(Icons.Add, stringResource(R.string.files_new_sheet), act.newSheet)
+        }
+    }
     val wideBar: @Composable () -> Unit = {
         Column {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
                 tabs(Modifier.weight(1f), false)
                 cog()
+                add()
                 Spacer(Modifier.width(8.dp))
             }
             HorizontalDividerMMD()
@@ -119,7 +122,10 @@ fun FilesScreen(state: PageState, looking: Looking, act: FolderActions) {
                 else -> Column {
                     TopAppBarMMD(
                         title = { TextMMD(text = stringResource(R.string.app_name)) },
-                        actions = { cog() },
+                        actions = {
+                            cog()
+                            add()
+                        },
                     )
                     tabs(Modifier, true)
                 }
@@ -131,7 +137,7 @@ fun FilesScreen(state: PageState, looking: Looking, act: FolderActions) {
                 state.folder == null -> NoFolder(act.chooseFolder)
                 looking.showing == Showing.DAYS -> DaysView(state.sheets, looking, act, bar = if (barBesideMonth) wideBar else null)
                 looking.showing == Showing.SEARCH -> SearchView(looking, act)
-                else -> Sheets(sheetsTab(state.sheets, state.diaryFolder), state.reading, act)
+                else -> SheetList(state, previews, act)
             }
         }
     }
@@ -165,143 +171,6 @@ private fun NoFolder(onChooseFolder: () -> Unit) {
             modifier = Modifier.fillMaxWidth().height(48.dp),
         ) { TextMMD(text = stringResource(R.string.files_choose_folder), style = MaterialTheme.typography.bodySmall) }
     }
-}
-
-@Composable
-private fun Sheets(sheets: List<Sheet>, reading: Reading, act: FolderActions) {
-    PagedColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 16.dp, end = 12.dp),
-        showCutRow = true,
-    ) {
-        item {
-            // Today's page first. It costs a reader who never keeps a diary one row, and
-            // saves one who does a search for today's date every evening.
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = act.today)
-                    .padding(vertical = 14.dp),
-            ) {
-                TextMMD(text = stringResource(R.string.files_today), style = MaterialTheme.typography.bodyMedium)
-                TextMMD(text = longDay(LocalDate.now()), style = MaterialTheme.typography.labelSmall)
-            }
-            DottedRule(start = 0.dp, end = 0.dp)
-        }
-        item {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = act.newSheet)
-                    .padding(vertical = 14.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Add,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                TextMMD(text = stringResource(R.string.files_new_sheet), style = MaterialTheme.typography.bodyMedium)
-            }
-            DottedRule(start = 0.dp, end = 0.dp)
-        }
-
-        if (sheets.isEmpty()) {
-            item {
-                // Three states, not two. A cold start can take the better part of ten
-                // seconds to get the folder back, and "nothing here" during those seconds
-                // tells a writer their work is gone. A word rather than a spinner: nothing
-                // on this panel animates.
-                TextMMD(
-                    text = when (reading) {
-                        Reading.NOT_YET -> stringResource(R.string.files_reading)
-                        Reading.DONE -> stringResource(R.string.files_empty)
-                        Reading.FAILED -> stringResource(R.string.files_read_failed)
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.padding(vertical = 14.dp),
-                )
-            }
-        }
-
-        itemsIndexed(sheets, key = { _, it -> it.uri.toString() }) { i, sheet ->
-            Column {
-                SheetRow(sheet, onOpen = { act.open(sheet, null) }, onDelete = { act.delete(sheet) })
-                if (i < sheets.lastIndex) DottedRule(start = 0.dp, end = 0.dp)
-            }
-        }
-    }
-}
-
-/**
- * One sheet, and the only way to be rid of it.
- *
- * The row asks rather than a dialog: one repaint instead of two, and the question is put in
- * the place the answer belongs. It stays armed, with no timer, until the next other touch,
- * Back or leaving the screen, so a stray tap leaves nothing live for whoever picks the phone
- * up next, and tapping the row while it is armed puts it away rather than opening the sheet.
- */
-@Composable
-private fun SheetRow(sheet: Sheet, onOpen: () -> Unit, onDelete: () -> Unit) {
-    var armed by rememberArmedFlag(sheet.uri)
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { if (armed) armed = false else onOpen() }
-            .padding(vertical = 14.dp),
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            TextMMD(
-                text = if (armed) stringResource(R.string.files_delete_armed) else sheet.name,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            TextMMD(
-                text = when_(
-                    sheet.modified,
-                    stringResource(R.string.files_not_dated),
-                    stringResource(R.string.files_just_now),
-                ),
-                style = MaterialTheme.typography.labelSmall,
-            )
-        }
-        // 48 dp to press, the 24 dp drawing in the middle of it.
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clickable { if (armed) onDelete() else armed = true },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = Icons.Delete,
-                contentDescription = if (armed) stringResource(R.string.files_delete_armed) else stringResource(R.string.files_cd_delete),
-                tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp),
-            )
-        }
-    }
-}
-
-/**
- * When a sheet was last written to, in the reader's terms.
- *
- * A provider that keeps no modification time reports zero, and "56 years ago" is worse than
- * saying nothing, so that case says nothing.
- */
-private fun when_(modified: Long, notDated: String, justNow: String): String {
-    if (modified <= 0L) return notDated
-    val ago = System.currentTimeMillis() - modified
-    // Android's own phrasing for anything under a minute is "0 minutes ago", which is not
-    // a thing anyone says, and it is the line the sheet you just closed will be showing.
-    if (ago in 0 until DateUtils.MINUTE_IN_MILLIS) return justNow
-    return DateUtils.getRelativeTimeSpanString(
-        modified,
-        System.currentTimeMillis(),
-        DateUtils.MINUTE_IN_MILLIS,
-    ).toString()
 }
 
 @Composable

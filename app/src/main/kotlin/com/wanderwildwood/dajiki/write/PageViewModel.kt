@@ -130,6 +130,33 @@ class PageViewModel(application: Application) : AndroidViewModel(application) {
     private val _looking = MutableStateFlow(Looking())
     val looking: StateFlow<Looking> = _looking.asStateFlow()
 
+    /** The first lines shown in the Sheets list, by sheet. */
+    private val _previews = MutableStateFlow<Map<Uri, Preview>>(emptyMap())
+    val previews: StateFlow<Map<Uri, Preview>> = _previews.asStateFlow()
+
+    private var previewing: Job? = null
+
+    /**
+     * Read the first line of each of [sheets] not already known, off the main thread. Shown in
+     * two goes, the first screenful and then the rest: a repaint per sheet would flicker.
+     */
+    fun readPreviews(sheets: List<Sheet>) {
+        previewing?.cancel()
+        previewing = viewModelScope.launch {
+            val known = _previews.value
+            val wanted = sheets.filter { known[it.uri]?.stillGood(it) != true }
+            val read = mutableMapOf<Uri, Preview>()
+            wanted.forEachIndexed { i, sheet ->
+                val line = withContext(Dispatchers.IO) { runCatching { folder.firstLineOf(sheet.uri) }.getOrNull() }
+                read[sheet.uri] = Preview(sheet.name, sheet.modified, line)
+                if (i == FIRST_SCREEN - 1 || i == wanted.lastIndex) {
+                    val so = read.toMap()
+                    _previews.update { it + so }
+                }
+            }
+        }
+    }
+
     /**
      * What is on the page right now.
      *
@@ -904,7 +931,7 @@ class PageViewModel(application: Application) : AndroidViewModel(application) {
     /**
      * Remove a sheet from the folder.
      *
-     * Only ever from the folder screen, so nothing here is open. The remembered sheet is
+     * Only ever from the folder screen (a sheet that cannot be read), so nothing here is open. The remembered sheet is
      * cleared where it was this one, or the app would try to reopen a file that is gone on
      * its next start.
      */
@@ -920,6 +947,45 @@ class PageViewModel(application: Application) : AndroidViewModel(application) {
                     _state.update { it.copy(sheets = it.sheets.filterNot { row -> row.uri == sheet.uri }) }
                 }
                 .onFailure { say(getApplication<Application>().getString(R.string.trouble_delete_failed, sheet.name), it) }
+        }
+    }
+
+    /**
+     * Remove the sheet that is open, and go back to the folder. Words not yet written go with
+     * it. Under the pen, so no save is half done while it goes, and none lands after.
+     */
+    fun deleteOpen() {
+        if (busySwitching()) return
+        val sheet = state.value.opened?.sheet ?: return
+        pause?.cancel()
+        pause = null
+        switching = viewModelScope.launch {
+            var gone = false
+            pen.withLock {
+                withContext(NonCancellable) {
+                    // A save ahead of this one may have moved the page to a copy, which is
+                    // not the sheet that was asked about.
+                    if (state.value.opened?.sheet?.uri != sheet.uri) return@withContext
+                    runCatching { withContext(Dispatchers.IO) { folder.delete(sheet.uri) } }
+                        .onSuccess {
+                            gone = true
+                            pause?.cancel()
+                            pause = null
+                            if (fresh == sheet.uri) fresh = null
+                            if (preferences.lastOpen == sheet.uri) preferences.lastOpen = null
+                            preferences.forgetSize(sheet.uri)
+                            _state.update {
+                                it.copy(
+                                    opened = null,
+                                    unsaved = false,
+                                    sheets = it.sheets.filterNot { row -> row.uri == sheet.uri },
+                                )
+                            }
+                        }
+                        .onFailure { say(getApplication<Application>().getString(R.string.trouble_delete_failed, sheet.name), it) }
+                }
+            }
+            if (gone) state.value.folder?.let { listNow(it) } else saveNow()
         }
     }
 
@@ -1022,6 +1088,8 @@ class PageViewModel(application: Application) : AndroidViewModel(application) {
         // read again once unlocked.
         hunt?.cancel()
         readForSearch.clear()
+        previewing?.cancel()
+        _previews.value = emptyMap()
         _looking.update { it.copy(searched = "", hits = emptyList(), searching = false, more = false) }
         val covered = now.lock == LockScope.APP || now.opened?.sheet?.let(::isDiaryPage) == true
         _state.update { it.copy(unlocked = false, asking = covered) }
@@ -1119,6 +1187,9 @@ class PageViewModel(application: Application) : AndroidViewModel(application) {
 
         /** Between the last key in the search field and the search: one repaint of results, not one per letter. */
         const val SEARCH_PAUSE = 500L
+
+        /** More rows than the list shows at once; see [readPreviews]. */
+        const val FIRST_SCREEN = 8
 
         /** Enough to read on a phone; a word that turns up more often than this wants a longer search. */
         const val MAX_HITS = 200
